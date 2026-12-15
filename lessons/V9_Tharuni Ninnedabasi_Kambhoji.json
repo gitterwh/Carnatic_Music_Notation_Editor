@@ -1,0 +1,33 @@
+{
+  "titles": {
+    "en": "Tharuni Ninnu Edabasi",
+    "te": "తరుణి నిన్నెడబాసి"
+  },
+  "composers": {
+    "en": "",
+    "te": ""
+  },
+  "ragas": {
+    "en": "Kamboji",
+    "te": "కాంభోజి  "
+  },
+  "talaNames": {
+    "en": "Aadi thalam",
+    "te": "ఆది తాళం (32 క్రియలు)"
+  },
+  "tala": "varna_adi",
+  "compType": "varnam",
+  "lang": "te",
+  "swaras": "<p>\npl,dl,s.,rnldlpldlsrgmmggrr,smgrgsrnl,dlpl\ndlsrpmgsrgmpdmgpdrusu,ndpdp,mgrrs,nl\n\n<ap>\nnnddpmpndp,dm,gmpdnpndmgppddsu,rugu\nmumugusurugudsurupdsumgpdsurugusu,ndpndpmgrsnl\n<m>\nnlpldls,spldlsr,rdlr,rdlsdlr,sdlg,grgsrnldl\nsrgs,srmgs,rpmgsrmgm,psrsmgmp,,,\nmgrs,snndp,dmpg,mpdnndpndpdmgpdsu\nrugumuru,gsurugusu,rundpdrusu,sup,,sudpmgrs,nl\n<ch>\nsu,su,nnd,mpddnnd,mpndpdm,pg,m,p,d\n<chi 1>\nsu,,n,,d,,p,,m,g,r,,s,,r,,g,m,p,d\n<chi 2>\nsundp,ndpmgrdpmgrrsnlpl,dlsrgsrgmp,d\n<chi 3>\nndpm,,pdpm,pmgmpmdpm,pndmpsundsurugu\n<chi 4>\nd,,,,,,npdnndmpdp,,,,,mpdm,pmgmp\ndpmndpsundmgpdsurugusu,ndp,mgrs,rgmpd\n<chi 5>\nsu,,,,,sundpmgrsrgs,,,,,sundpdmgp,d\nrgmp,mgmpd,gmpdn,pdnndmpndpdp,,,\ndpmgm,pmpdd,psunndpdsugpdsurgmpdsund\nsuru,sundrusundguru,sundpdsurugu,gupdsururgmpd\n",
+  "sahitya": "<p>\nత.రు.ణి.....ని...న్నె...డ...బా.....సి... \nతా..ళ..లే............ను..రా.........  \n<ap>\nద.....య.....తో......వె..ల.సి...న.శ్రీ. \nత్యా..గే.....శ..జ.గ.దీ...........శ... \n<>\n<ch>\nస.ర.స...........కు........రా.....ర\n\n \n ",
+  "selectedSthanas": {
+    "R": "",
+    "G": "",
+    "M": "",
+    "D": "",
+    "N": ""
+  },
+  "arohana": "S R2 G3 M1 P D2 S'",
+  "avarohana": "S' N2 D2 P M1 G3 R2 S",
+  "ragaPreset": "custom"
+}

@@ -1,0 +1,33 @@
+{
+  "titles": {
+    "en": "Sasrasuda ninne kori",
+    "te": "సరసుడానిన్నేకోరి "
+  },
+  "composers": {
+    "en": "",
+    "te": ""
+  },
+  "ragas": {
+    "en": "mayamalavagowla ragam",
+    "te": "సావేరి "
+  },
+  "talaNames": {
+    "en": "aadi thalam",
+    "te": "ఆది తాళం (32 క్రియలు)"
+  },
+  "tala": "varna_adi",
+  "compType": "varnam",
+  "lang": "en",
+  "swaras": "<p>\ns,r,g,rgr,,,rgrrs,srsnldl,grrgrsnldl\nsrpmgrsddmgrsdlsrmpdrs,mpdndmgrsdl\n<ap>\nddpmpdrmpdm,grsrrusundndpdpmpdsu,,,\npdsurugururu,gururugurusundrusu,ndpdm,grss,nldl\n\n<m>\ns,rgrsr,sgrsnldlpldlr,sgrgsrdsrmp,,d\ndpmr,mpdsrspmdpndnpdmpsrmpdnd,,,\nndpm,psundp,drusundp,md,pndpdsurugururu,\ndgurusunddsundpmgr,sgr,sndrsndpmgrsdl\n<ch>\nd,,mpdsu,ndpmgrsdlr,,rsrmp,dpndpmp\n<chi 1>\nd,,p,,d,p,m,g,r,m,,p,,d,,n,d,p,m\n\n<chi 2>\nd,npdpmpdndmgrsdls,rmpdsrmp,mndpm\n<chi 3>\ndndmgrndmgrsdmgrsgrsnldlrsnldlpldlsrmp\ndmpdsundrusundpdsurugudsurupdsumpdgurusundpm\n\n<chi 4>\nsu,,,,,rusundpmgrsdls,,,,,pmdpndpmpd\nsundp,dndpm,pdmgrndpmsundprusund,p,d\nmgrs,dsrm,prmpdpmpdsumpdsuruguru,sund\nrusu,ndpdp,mgrmpdsurugurusundp,mgrs,rmp\n",
+  "sahitya": "<p>\nస.ర.సు...డా...ని.....న్నే.....కో...రి \nచా.లా....మ.....రు..లు...కొ.న్న....ది..రా  \n<ap>\nగి..రి..ని...వె.ల..యుఁశ్రీ..వేం..క...టే.శ \nక...రు...ణిం..చ....ఇ..దే..సమ.య..ము.రా\n<>\n<ch>\nదా..ని..పై.నె..న..రు.న..ఈ.....వే.ళ....\n\n \n ",
+  "selectedSthanas": {
+    "R": "",
+    "G": "",
+    "M": "",
+    "D": "",
+    "N": ""
+  },
+  "arohana": "S R1 M1 P D1 S'",
+  "avarohana": "S' N3 D1 P M1 G3 R1 S ",
+  "ragaPreset": "custom"
+}

@@ -1,0 +1,33 @@
+{
+  "titles": {
+    "en": "Valachi Vachi",
+    "te": "వలచివచ్చి "
+  },
+  "composers": {
+    "en": "",
+    "te": ""
+  },
+  "ragas": {
+    "en": "Navaraaga maalika",
+    "te": "నవరాగమాలిక "
+  },
+  "talaNames": {
+    "en": "Adi Thalam",
+    "te": "ఆది తాళం (32 క్రియలు)"
+  },
+  "tala": "varna_adi",
+  "compType": "varnam",
+  "lang": "te",
+  "swaras": "<p>\npl,nl,s,,,snlsrssnlnlsmgmpnppmmggrrsnl\nplnlsmgmpnpsunp,mmgrs,,sunpmgnpmgrsnl\n<ap>\ns,p,pmgrg,m,p,,,gmpddpmpdnsunsu\nnsugurusunsurugu,mugurusunpdnsusu,,mpdp,mgrsnl\n<ms >\ndlnlsr,gsrgm,dpmgrnlgrnlrnldlnlsrgmp\ndmgrs,dnsr,g,mpdgmpd,npdmpdnsu\n<ms >\nndpm,grgdm,grsnldlpls,nlrsgrpmdpsunrusu\ngurugumugumuru,sunrusurundpmm,grss,,mggrrsnl\n<ch>\np,d,su,,,sund,dnp,mpdnndpnddppmgm\n<chi 1>\np,,m,,g,,,r,g,r,s,,pl,,dl,,,,s,r,m\n<chi 2>\npdpmgrg,dpmgrsnldlpldlsrgpmgrsrgp,,,\npmgr,gpdsu,rgpdsu,srgpdsuds.rgp,mgrg\n<chi 3>\np,dpgrg,dpgrgpgrs,grsrs,rsdlsrgpd\nsudpgrsdpgrsrgpdsurugurusudpdsudpgrsrrg\n<chi 4>\np,,pmrg,,grsnlsgrs,,snlplnl,,s,r,m,m,\npmrgrsnlsrmpsrmpnpsnp,mrgrs,rmpnsu,pnsr,r\npnsuru,runsurugu,gurusunruguurugusu,rurusurun,supnsurun\nngu,gurusunru,rusunpdnpmrgrs,gurusunprusunpm\n\n",
+  "sahitya": "<P>\nవ.ల.చి...వ...చ్చి...యు...న్న...నా...పై...\nచ..ల..ము..చే.య.మే...రా..సా....మి......\n<AP>\nచె.లు.వు...డై...నా...శ్రీ..వెం..క.టే...శ\nక.ల...సి...మె..ల..సి..కౌ..గ..లిం.చ\n<>\n<ch>\nప.ద.స...రో.....జ.ము..ల..నే.న.మ్మి.తి.ని.",
+  "selectedSthanas": {
+    "R": "",
+    "G": "",
+    "M": "",
+    "D": "",
+    "N": "N3"
+  },
+  "arohana": "S M1 G3 M1 P N3 S'",
+  "avarohana": "S' N3 P M1 G3 R2 S",
+  "ragaPreset": "custom"
+}

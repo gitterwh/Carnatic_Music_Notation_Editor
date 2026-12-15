@@ -1,0 +1,33 @@
+{
+  "titles": {
+    "en": "Varnam 5 - Chalamela",
+    "te": "వర్ణం 5 -చలమేల"
+  },
+  "composers": {
+    "en": "",
+    "te": ""
+  },
+  "ragas": {
+    "en": "Darbar (Janyam of 22nd Melakarta Kharaharapriya)",
+    "te": "దర్బార్ (22వ మేళకర్త ఖరహరప్రియ జన్యం)"
+  },
+  "talaNames": {
+    "en": "Adi Tala",
+    "te": "ఆది తాళం"
+  },
+  "tala": "varna_adi",
+  "compType": "varnam",
+  "lang": "te",
+  "swaras": "<p>\npmr,g,g,rsr,nlrsnldlpldlnlsrsrp,mg,rsr\npmrgrsrmpm,pdnsurun,,d,pdnpmgg,rsr\n<ap>\ndnpdmprmrpmrg,rsmmrppmddpmpdnns,\npdpsunsurusurugu,rusunsurusu,,p,,dnpmgg,rsr\n<ms>\npmrgrsnrsrnsdpdnsrsmrpmdpdmpdns,\ndpdnsurusurugu,,rusurun,dpsusu,pp,dpmrgrsr\n<ch>\np,p,,,dpmpdpd,drun,n,d,p,g,g,rsrm\n<chi 1>\np,,,,,d,,,p,m,r,g,,r,,s,,,r,,,m,\n<chi 2>\np,ddpmp,pmrg,rsrnlrsnl,sdl,,nl,s,r,m\n<chi 3>\ndpdmprmpsrmpmrgrsrnlsdlnlpldlpldlnlsrmpd\nsrmpdmpdnsupdnsurungurusurunrusunsudpdmprmp\n<chi 4>\ndnsup,pdpmrg,rsrnls,,dldlpldlnlsnl,sr,mp\nd,nsurusun,,ddpmdpmg,,rrsnlsrmpmp,,,\ndpmrgrs,rmpr,mpdm,pdnsup,dnsurun,suru\ngu,gu,rusun,n,dpdnsurun,sup,dm,pr,ms,rm",
+  "sahitya": "<p>\nచ.ల.మే.....ల.జే.....సే.....వు..రా....\nచా.లా...న.....మ్మి...న... ..నా...పై.....\n<ap>\nవ.......ల.చి.....యు.....న్న..నా....తో\nవా..దే..ల..శ్రీ...వే.ణుగో..పా..ల...దే....వా\n<>\n<ch>\nప.లు...కు.......ము.........నా.....తో \n",
+  "selectedSthanas": {
+    "R": "R2",
+    "G": "G3",
+    "M": "",
+    "D": "",
+    "N": "N3"
+  },
+  "arohana": "S R2 G3 P N3 S'",
+  "avarohana": "S' N3 P G3 R2 S",
+  "ragaPreset": "custom"
+}
