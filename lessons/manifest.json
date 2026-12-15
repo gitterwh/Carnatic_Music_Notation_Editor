@@ -223,5 +223,50 @@
     },
     "type": "varnam",
     "raga": "Hamsadhvani (Janyam of 29th Melakarta Dheera Shankarabharanam)"
+  },
+  {
+    "file": "V5_Chalamela_Darbar.json",
+    "title": {
+      "en": "Varnam 5 - Chalamela",
+      "te": "వర్ణం 5 -చలమేల"
+    },
+    "type": "varnam",
+    "raga": "Darbar (Janyam of 22nd Melakarta Kharaharapriya)"
+  },
+  {
+    "file": "V6_Valachi Vachi_Navaragamalika.json",
+    "title": {
+      "en": "Valachi Vachi",
+      "te": "వలచివచ్చి "
+    },
+    "type": "varnam",
+    "raga": "Navaraaga maalika"
+  },
+  {
+    "file": "V7_Sami Ninne_Sree.json",
+    "title": {
+      "en": "Saami Ninne Kori ",
+      "te": "సామినిన్నేకోరి "
+    },
+    "type": "varnam",
+    "raga": "Sree Ragam"
+  },
+  {
+    "file": "V8_Sarasuda_Saveri.json",
+    "title": {
+      "en": "Sasrasuda ninne kori",
+      "te": "సరసుడానిన్నేకోరి "
+    },
+    "type": "varnam",
+    "raga": "mayamalavagowla ragam"
+  },
+  {
+    "file": "V9_Tharuni Ninnedabasi_Kambhoji.json",
+    "title": {
+      "en": "Tharuni Ninnu Edabasi",
+      "te": "తరుణి నిన్నెడబాసి"
+    },
+    "type": "varnam",
+    "raga": "Kamboji"
   }
 ]
