@@ -16,8 +16,6 @@
             .tile-cell { padding: 2px !important; min-height: 40px !important; }
         }
         .notation-font { font-family: 'Courier New', Courier, monospace; }
-        .sthana-btn.active { background-color: #4f46e5; color: white; border-color: #4f46e5; }
-        
         /* Centralized geometric octave decorators */
         .swara-text { font-size: 1.125rem; }
         @media (max-width: 768px) { .swara-text { font-size: 13px; } }
@@ -258,9 +256,9 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                         </button>
                     </div>
-                    <p class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">Interval & Scale Setup</p>
+                    <p class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">Reference only — enter Arohana and Avarohana below</p>
                 </div>
-                <select id="ragaPreset" onchange="loadPresetRaga()" class="rounded border p-1 text-[11px] bg-slate-50 font-medium focus:outline-none text-slate-900 h-8 block">
+                <select id="ragaPreset" onchange="loadPresetRaga()" class="hidden">
                     <option value="custom" selected>Custom Scale</option>
                     <option value="Mayamalavagowla">Mayamalavagowla</option>
                     <option value="Sankarabharanam">Sankarabharanam</option>
@@ -273,39 +271,53 @@
             </div>
 
             <div class="space-y-2 text-[11px]">
+                <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">S:</span>
+                    <div class="grid grid-cols-3 gap-1 flex-1">
+                        <span class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">S</span>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
                 <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">R:</span>
                     <div class="grid grid-cols-3 gap-1 flex-1">
-                        <button id="sthana-R1" onclick="toggleSthana('R', 'R1')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">R1 (Shuddha)</button>
-                        <button id="sthana-R2" onclick="toggleSthana('R', 'R2')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">R2 (Chatusruthi)</button>
-                        <button id="sthana-R3" onclick="toggleSthana('R', 'R3')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">R3 (Shatsruthi)</button>
+                        <span id="sthana-R1" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">R1 (Shuddha)</span>
+                        <span id="sthana-R2" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">R2 (Chatusruthi)</span>
+                        <span id="sthana-R3" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">R3 (Shatsruthi)</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">G:</span>
                     <div class="grid grid-cols-3 gap-1 flex-1">
-                        <button id="sthana-G1" onclick="toggleSthana('G', 'G1')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">G1 (Shuddha)</button>
-                        <button id="sthana-G2" onclick="toggleSthana('G', 'G2')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">G2 (Sadharana)</button>
-                        <button id="sthana-G3" onclick="toggleSthana('G', 'G3')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">G3 (Antara)</button>
+                        <span id="sthana-G1" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">G1 (Shuddha)</span>
+                        <span id="sthana-G2" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">G2 (Sadharana)</span>
+                        <span id="sthana-G3" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">G3 (Antara)</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">M:</span>
                     <div class="grid grid-cols-3 gap-1 flex-1">
-                        <button id="sthana-M1" onclick="toggleSthana('M', 'M1')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">M1 (Shuddha)</button>
-                        <button id="sthana-M2" onclick="toggleSthana('M', 'M2')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">M2 (Prati)</button>
+                        <span id="sthana-M1" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">M1 (Shuddha)</span>
+                        <span id="sthana-M2" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">M2 (Prati)</span>
                         <div class="bg-slate-50 border border-dashed border-slate-200 rounded"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">P:</span>
+                    <div class="grid grid-cols-3 gap-1 flex-1">
+                        <span class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">P</span>
+                        <div></div>
+                        <div></div>
                     </div>
                 </div>
                 <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">D:</span>
                     <div class="grid grid-cols-3 gap-1 flex-1">
-                        <button id="sthana-D1" onclick="toggleSthana('D', 'D1')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">D1 (Shuddha)</button>
-                        <button id="sthana-D2" onclick="toggleSthana('D', 'D2')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">D2 (Chatusruthi)</button>
-                        <button id="sthana-D3" onclick="toggleSthana('D', 'D3')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">D3 (Shatsruthi)</button>
+                        <span id="sthana-D1" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">D1 (Shuddha)</span>
+                        <span id="sthana-D2" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">D2 (Chatusruthi)</span>
+                        <span id="sthana-D3" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">D3 (Shatsruthi)</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-2"><span class="w-6 font-bold text-slate-500 text-right">N:</span>
                     <div class="grid grid-cols-3 gap-1 flex-1">
-                        <button id="sthana-N1" onclick="toggleSthana('N', 'N1')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">N1 (Shuddha)</button>
-                        <button id="sthana-N2" onclick="toggleSthana('N', 'N2')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">N2 (Kaisiki)</button>
-                        <button id="sthana-N3" onclick="toggleSthana('N', 'N3')" class="sthana-btn border bg-white p-1.5 rounded text-[10px] font-medium transition cursor-pointer">N3 (Kakali)</button>
+                        <span id="sthana-N1" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">N1 (Shuddha)</span>
+                        <span id="sthana-N2" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">N2 (Kaisiki)</span>
+                        <span id="sthana-N3" class="border bg-white p-1.5 rounded text-[10px] font-medium text-center">N3 (Kakali)</span>
                     </div>
                 </div>
             </div>
