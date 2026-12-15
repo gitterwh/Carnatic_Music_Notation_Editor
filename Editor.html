@@ -744,12 +744,18 @@
             let cleaner = atom.trim();
             if (cleaner.toLowerCase() === 'b' || cleaner === ';') return scriptMap[currentLanguage].semicolon;
             if (cleaner === ',' || cleaner === '-' || cleaner.toLowerCase() === 'c') return scriptMap[currentLanguage].comma;
-            let isLowerOctave = cleaner.startsWith('.') || cleaner.endsWith('.') || cleaner.toLowerCase().endsWith('l');
-            let isUpperOctave = cleaner.includes("'") || cleaner.includes('*') || cleaner.toLowerCase().endsWith('u');
+            let hasLowerMarker = /l\d*$/i.test(cleaner) || cleaner.toLowerCase().endsWith('l');
+            let hasUpperMarker = /u\d*$/i.test(cleaner) || cleaner.toLowerCase().endsWith('u');
+            let isLowerOctave = cleaner.startsWith('.') || cleaner.endsWith('.') || hasLowerMarker;
+            let isUpperOctave = cleaner.includes("'") || cleaner.includes('*') || hasUpperMarker;
             let baseChar = cleaner.replace(/[\.\*'\s,uUlL]/g, '');
+            let variant = (baseChar.match(/\d+$/) || [''])[0];
+            if (variant) baseChar = baseChar.slice(0, -variant.length);
             let lookupKey = baseChar.toLowerCase();
             let coreNormalized = normalizationMap[lookupKey] || lookupKey;
             let mapped = scriptMap[currentLanguage][coreNormalized] || baseChar;
+            if (currentLanguage === 'en' && hasLowerMarker) mapped = mapped.toLowerCase();
+            mapped += variant;
             if (isLowerOctave) return `<span class="lower-octave">${mapped}</span>`;
             else if (isUpperOctave) return `<span class="upper-octave">${mapped}</span>`;
             return `<span>${mapped}</span>`;
@@ -763,7 +769,7 @@
                 return `<div class="text-black font-bold">${scriptMap[currentLanguage].semicolon}</div>`;
             }
             
-            const atoms = block.match(/ql[l]*|e|[srgmpdnSRGMPDN\u0C15-\u0C4D][\'\* \.bBuUlL]?|[\u0C00-\u0C7F]+|[,;cC]/g) || [block];
+            const atoms = block.match(/ql[l]*|e|[srgmpdnSRGMPDN](?:[lLuU]?\d+)?[\'\* \.bBuUlL]?|[\u0C15-\u0C4D][\'\* \.bBuUlL]?\d*|[\u0C00-\u0C7F]+|[,;cC]/g) || [block];
             let cols = atoms.length === 2 ? "grid-cols-2 text-sm" : (atoms.length > 2 ? "grid-cols-4 text-xs tracking-tighter" : "grid-cols-1");
             
             let atomsHTML = atoms.filter(a => !['ql','qll','qlll','e'].includes(a)).map(a => `<div class="text-center font-bold relative">${transliterateSwara(a)}</div>`).join('');
@@ -791,7 +797,7 @@
                 return tokens;
             }
 
-            let tokens = trimmed.split(/\s+/).flatMap(w => w.match(/qlll|qll|ql|[srgmpdnSRGMPDN\u0C15-\u0C4D][\'\* \.bBuUlL]?|[\u0C00-\u0C7F]+|[,;\-_bBcC]/g) || [w]);
+            let tokens = trimmed.split(/\s+/).flatMap(w => w.match(/qlll|qll|ql|[srgmpdnSRGMPDN](?:[lLuU]?\d+)?[\'\* \.bBuUlL]?|[\u0C15-\u0C4D][\'\* \.bBuUlL]?\d*|[\u0C00-\u0C7F]+|[,;\-_bBcC]/g) || [w]);
             let grouped = [], current = [], inSpeed = false;
             tokens.forEach(t => {
                 if (['ql','qll','qlll'].includes(t)) { inSpeed = true; current.push(t); }
@@ -807,12 +813,14 @@
     if (!str) return "";
     return str.split(/\s+/).filter(t => t.trim() !== "").map(token => {
         let cleaner = token.trim();
-        let isLower = cleaner.startsWith('.') || cleaner.endsWith('.') || cleaner.toLowerCase().endsWith('l');
-        let isUpper = cleaner.includes("'") || cleaner.includes('*') || cleaner.toLowerCase().endsWith('u');
+        let hasLowerMarker = /l\d*$/i.test(cleaner) || cleaner.toLowerCase().endsWith('l');
+        let isLower = cleaner.startsWith('.') || cleaner.endsWith('.') || hasLowerMarker;
+        let isUpper = cleaner.includes("'") || cleaner.includes('*') || /u\d*$/i.test(cleaner) || cleaner.toLowerCase().endsWith('u');
         let letter = (cleaner.match(/[srgmpdnSRGMPDN]/i) || [""])[0].toLowerCase();
         if (!letter) return cleaner;
         let mapped = scriptMap[currentLanguage][normalizationMap[letter] || letter] || letter;
         let res = cleaner.replace(/[srgmpdnSRGMPDN]/i, mapped).replace(/[\.\*\'uUlL]/g, '');
+        if (currentLanguage === 'en' && hasLowerMarker) res = res.replace(/^N/, 'n');
         if (isLower) return `<span class="lower-octave">${res}</span>`;
         if (isUpper) return `<span class="upper-octave">${res}</span>`;
         return `<span>${res}</span>`;
@@ -887,7 +895,7 @@
 
         function getAtomicCount(beatBlock) {
             if (!beatBlock || [',',';'].includes(beatBlock)) return 1;
-            const atoms = beatBlock.match(/[srgmpdnSRGMPDN\u0C15-\u0C4D][\'\* \.bBuUlL]?|[\u0C00-\u0C7F]+|[,;cC]/g);
+            const atoms = beatBlock.match(/[srgmpdnSRGMPDN](?:[lLuU]?\d+)?[\'\* \.bBuUlL]?|[\u0C15-\u0C4D][\'\* \.bBuUlL]?\d*|[\u0C00-\u0C7F]+|[,;cC]/g);
             return atoms ? atoms.length : 1;
         }
 
