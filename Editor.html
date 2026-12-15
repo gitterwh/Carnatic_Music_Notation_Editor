@@ -12,6 +12,7 @@
             @page { margin: 0; size: portrait; }
             body { background: white; color: black; padding: 1cm; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .print-sheet { box-shadow: none !important; border: none !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+            #previewPane { display: flex !important; position: static !important; inset: auto !important; height: auto !important; max-height: none !important; overflow: visible !important; }
             .tile-cell { padding: 2px !important; min-height: 40px !important; }
         }
         .notation-font { font-family: 'Courier New', Courier, monospace; }
@@ -47,7 +48,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr);
             width: 100%;
-            max-width: 80rem;
+            max-width: none;
             margin-inline: auto;
             gap: 1.5rem;
             flex: 1 1 0%;
@@ -55,32 +56,27 @@
         }
         .editor-panel, #previewPane { min-width: 0; min-height: 0; overflow-y: auto; }
 
-        /* Mobile Specific UI */
-        @media (max-width: 1023px) {
-            .mobile-nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 50px; }
-            .line-preview-container { 
-                position: sticky; 
-                top: 0; 
-                background: white; 
-                z-index: 40; 
-                border-bottom: 2px solid #e2e8f0;
-                max-height: 200px;
-                overflow-y: hidden;
-            }
-            #previewPane.hidden-mobile { display: none; }
-            #previewPane.show-mobile { 
-                display: block; 
-                position: fixed; 
-                inset: 55px 0 0 0; 
-                z-index: 50; 
-                background: white; 
-                overflow-y: auto; 
-            }
-            #previewPane { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+        /* Shared tabbed editor and preview UI across screen sizes */
+        .mobile-nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 50px; }
+        .line-preview-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 40;
+            border-bottom: 2px solid #e2e8f0;
+            max-height: 200px;
+            overflow-y: hidden;
         }
-        @media (min-width: 1024px) {
-            .editor-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+        #previewPane.hidden-mobile { display: none; }
+        #previewPane.show-mobile {
+            display: block;
+            position: fixed;
+            inset: 55px 0 0 0;
+            z-index: 50;
+            background: white;
+            overflow-y: auto;
         }
+        #previewPane { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 p-2 md:p-6 flex flex-col h-screen">
@@ -88,15 +84,15 @@
     <div class="editor-layout">
         <!-- Left Side: Editor -->
         <div class="editor-panel bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 no-print overflow-y-auto">
-            <!-- Mode Tabs (Integrated for Desktop, Overlay for Mobile) -->
-            <div class="mobile-nav-fixed lg:static lg:mb-6 flex bg-slate-900 lg:bg-slate-100 text-white lg:text-slate-500 p-1 lg:rounded-xl shadow-lg lg:shadow-none no-print">
-                <button onclick="setEditorMode('metadata')" id="tab-metadata" class="flex-1 py-2 lg:py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg transition bg-indigo-600 text-white">Config</button>
-                <button onclick="setEditorMode('swara')" id="tab-swara" class="flex-1 py-2 lg:py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg transition">Swara</button>
-                <button onclick="setEditorMode('sahitya')" id="tab-sahitya" class="flex-1 py-2 lg:py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg transition">Sahitya</button>
-                <button onclick="setEditorMode('fullpreview')" id="tab-fullpreview" class="lg:hidden flex-1 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition">Preview</button>
+            <!-- Mode Tabs -->
+            <div class="mobile-nav-fixed flex bg-slate-900 text-white p-1 shadow-lg no-print">
+                <button onclick="setEditorMode('metadata')" id="tab-metadata" class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition bg-indigo-600 text-white">Config</button>
+                <button onclick="setEditorMode('swara')" id="tab-swara" class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition">Swara</button>
+                <button onclick="setEditorMode('sahitya')" id="tab-sahitya" class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition">Sahitya</button>
+                <button onclick="setEditorMode('fullpreview')" id="tab-fullpreview" class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition">Preview</button>
             </div>
 
-            <div class="flex justify-between items-start mt-12 lg:mt-0">
+            <div class="flex justify-between items-start mt-12">
                 <div>
                     <h1 class="text-xl font-bold text-slate-900">🎻 Studio Editor V2.1</h1>
                     <p class="text-xs text-slate-500 mt-0.5">Configure scales and manage notation engines.</p>
@@ -187,11 +183,11 @@
             </div>
 
             <div id="swara-section" class="mode-content space-y-3">
-                <div id="swaraLinePreview" class="lg:hidden line-preview-container p-2 space-y-1"></div>
+                <div id="swaraLinePreview" class="line-preview-container p-2 space-y-1"></div>
                 <div class="lg:block">
                     <div class="flex justify-between items-center mb-1">
                         <label id="lblSwaraInput" class="block text-xs font-bold text-slate-600 uppercase">Swaras Notation Text</label>
-                        <span class="hidden lg:inline text-[10px] text-indigo-600 font-mono bg-indigo-50 px-1 py-0.5 rounded">&lt;p&gt;, &lt;ap&gt;, &lt;ch&gt;, &lt;chi&gt; sections</span>
+                        <span class="text-[10px] text-indigo-600 font-mono bg-indigo-50 px-1 py-0.5 rounded">&lt;p&gt;, &lt;ap&gt;, &lt;ch&gt;, &lt;chi&gt; sections</span>
                     </div>
                     <textarea id="swaraInput" rows="3" oninput="handleInputChange();" onkeyup="handleHighlight()" onclick="handleHighlight()" 
                         class="w-full p-2.5 border border-slate-300 rounded-xl notation-font text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 h-48 lg:h-64" 
@@ -200,7 +196,7 @@
             </div>
 
             <div id="sahitya-section" class="mode-content space-y-3">
-                <div id="sahityaLinePreview" class="lg:hidden line-preview-container p-2 space-y-1"></div>
+                <div id="sahityaLinePreview" class="line-preview-container p-2 space-y-1"></div>
                 <div class="lg:block">
                     <div class="flex justify-between items-center mb-1">
                         <label id="lblSahityaInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Sahitya Lyrics Text</label>
@@ -354,7 +350,7 @@
         function setEditorMode(mode) {
             editorMode = mode;
             document.querySelectorAll('.mode-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.remove('bg-indigo-600', 'text-white', 'lg:bg-indigo-600'));
+            document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.remove('bg-indigo-600', 'text-white'));
             
             const sectionId = (mode === 'fullpreview') ? 'metadata' : mode;
             document.getElementById(`${sectionId}-section`).classList.add('active');
@@ -363,24 +359,15 @@
             if (tabBtn) tabBtn.classList.add('bg-indigo-600', 'text-white');
 
             const previewPane = document.getElementById('previewPane');
-            const isMobile = window.innerWidth < 1024;
-            
-            if (isMobile) {
-                if (mode === 'fullpreview') {
-                    previewPane.classList.remove('hidden-mobile');
-                    previewPane.classList.add('show-mobile');
-                } else {
-                    previewPane.classList.add('hidden-mobile');
-                    previewPane.classList.remove('show-mobile');
-                }
-                
-                // Update dynamic line preview when switching to Swara or Sahitya
-                if (mode === 'swara' || mode === 'sahitya') {
-                    handleHighlight();
-                }
+            if (mode === 'fullpreview') {
+                previewPane.classList.remove('hidden-mobile');
+                previewPane.classList.add('show-mobile');
             } else {
-                previewPane.classList.remove('hidden-mobile', 'show-mobile');
+                previewPane.classList.add('hidden-mobile');
+                previewPane.classList.remove('show-mobile');
             }
+
+            if (mode === 'swara' || mode === 'sahitya') handleHighlight();
             parseAndRender(false);
         }
 
@@ -558,8 +545,6 @@
             const swaraPreview = document.getElementById('swaraLinePreview');
             const sahityaPreview = document.getElementById('sahityaLinePreview');
             const active = document.activeElement;
-            const previewPane = document.getElementById('previewPane');
-            
             if (active !== swaraArea && active !== sahityaArea) {
                 focusedLine = -1; focusedBeat = -1;
                 parseAndRender(false);
@@ -576,44 +561,21 @@
             
             parseAndRender(false);
 
-            // Mobile Line Preview Logic (3 lines max)
-            if (window.innerWidth < 1024) {
-                const isSwara = active === swaraArea;
-                const targetPreview = isSwara ? swaraPreview : sahityaPreview;
-                const attr = isSwara ? 'data-swara-line' : 'data-sahitya-line';
-                
-                targetPreview.innerHTML = '';
-                // Show line before, current, and line after
-                for (let i = focusedLine - 1; i <= focusedLine + 1; i++) {
-                    if (i < 0) continue;
-                    const originalGrids = document.querySelectorAll(`[${attr}="${i}"]`);
-                    originalGrids.forEach(og => {
-                        const clone = og.cloneNode(true);
-                        clone.style.width = '100%';
-                        clone.style.fontSize = '0.75rem';
-                        targetPreview.appendChild(clone);
-                    });
-                }
-            }
+            // Show the surrounding lines in the editor's inline preview.
+            const isSwara = active === swaraArea;
+            const targetPreview = isSwara ? swaraPreview : sahityaPreview;
+            const attr = isSwara ? 'data-swara-line' : 'data-sahitya-line';
 
-            // Auto-scroll preview to current line
-            const targetAttr = active === swaraArea ? 'data-swara-line' : 'data-sahitya-line';
-            const targetLine = Math.max(focusedBeat, 0);
-            const targetEls = document.querySelectorAll(`[${targetAttr}="${focusedLine}"]`);
-            const targetEl = Array.from(targetEls).find(el =>
-                targetLine >= Number(el.dataset.beatStart) &&
-                targetLine <= Number(el.dataset.beatEnd)
-            ) || targetEls[targetEls.length - 1];
-            if (targetEl && window.innerWidth >= 1024) {
-                const paneRect = previewPane.getBoundingClientRect();
-                const targetRect = targetEl.getBoundingClientRect();
-                if (targetRect.top < paneRect.top || targetRect.bottom > paneRect.bottom) {
-                    const targetTop = targetRect.top - paneRect.top + previewPane.scrollTop;
-                    previewPane.scrollTo({
-                        top: targetTop - (previewPane.clientHeight - targetRect.height) / 2,
-                        behavior: 'smooth'
-                    });
-                }
+            targetPreview.innerHTML = '';
+            for (let i = focusedLine - 1; i <= focusedLine + 1; i++) {
+                if (i < 0) continue;
+                const originalGrids = document.querySelectorAll(`[${attr}="${i}"]`);
+                originalGrids.forEach(og => {
+                    const clone = og.cloneNode(true);
+                    clone.style.width = '100%';
+                    clone.style.fontSize = '0.75rem';
+                    targetPreview.appendChild(clone);
+                });
             }
         }
 
