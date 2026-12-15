@@ -43,6 +43,17 @@
         /* Zoom fix for mobile */
         html, body { overflow-x: hidden; width: 100%; }
         .preview-content-container { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        .editor-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            width: 100%;
+            max-width: 80rem;
+            margin-inline: auto;
+            gap: 1.5rem;
+            flex: 1 1 0%;
+            min-height: 0;
+        }
+        .editor-panel, #previewPane { min-width: 0; min-height: 0; overflow-y: auto; }
 
         /* Mobile Specific UI */
         @media (max-width: 1023px) {
@@ -67,13 +78,16 @@
             }
             #previewPane { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
         }
+        @media (min-width: 1024px) {
+            .editor-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 p-2 md:p-6 flex flex-col h-screen">
 
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+    <div class="editor-layout">
         <!-- Left Side: Editor -->
-        <div class="lg:col-span-5 bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 no-print overflow-y-auto">
+        <div class="editor-panel bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 no-print overflow-y-auto">
             <!-- Mode Tabs (Integrated for Desktop, Overlay for Mobile) -->
             <div class="mobile-nav-fixed lg:static lg:mb-6 flex bg-slate-900 lg:bg-slate-100 text-white lg:text-slate-500 p-1 lg:rounded-xl shadow-lg lg:shadow-none no-print">
                 <button onclick="setEditorMode('metadata')" id="tab-metadata" class="flex-1 py-2 lg:py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg transition bg-indigo-600 text-white">Config</button>
@@ -203,10 +217,11 @@
                 <button onclick="triggerPrintWithPreCheck()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-3 rounded-xl text-xs transition shadow-sm cursor-pointer">🖨️ Export PDF</button>
             </div>
             <div id="toast" class="text-center text-xs font-semibold italic hidden p-1.5 rounded-lg"></div>
+            </div>
         </div>
 
         <!-- Right Side: Preview -->
-        <div id="previewPane" class="lg:col-span-7 bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-slate-200 print-sheet flex flex-col justify-between hidden-mobile overflow-y-auto">
+        <div id="previewPane" class="bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-slate-200 print-sheet flex flex-col justify-between hidden-mobile overflow-y-auto">
             <div class="preview-content-container">
                 <div class="border-b-4 border-slate-900 pb-4 mb-6 text-center space-y-2 relative">
                     <h2 id="pubMainTitle" contenteditable="true" onblur="syncViewerToTextareas()" class="text-3xl font-serif font-black text-slate-900 tracking-wide uppercase focus:bg-slate-50 focus:outline-none rounded px-2"></h2>
@@ -236,7 +251,6 @@
             </div>
 
         </div>
-
     </div>
     <!-- The outer div is the modal backdrop, the inner div is the modal content -->
     <div id="ragaModalBackdrop" onclick="if(event.target === this) toggleModal(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
@@ -584,7 +598,23 @@
 
             // Auto-scroll preview to current line
             const targetAttr = active === swaraArea ? 'data-swara-line' : 'data-sahitya-line';
-            const targetEl = document.querySelector(`[${targetAttr}="${focusedLine}"]`);
+            const targetLine = Math.max(focusedBeat, 0);
+            const targetEls = document.querySelectorAll(`[${targetAttr}="${focusedLine}"]`);
+            const targetEl = Array.from(targetEls).find(el =>
+                targetLine >= Number(el.dataset.beatStart) &&
+                targetLine <= Number(el.dataset.beatEnd)
+            ) || targetEls[targetEls.length - 1];
+            if (targetEl && window.innerWidth >= 1024) {
+                const paneRect = previewPane.getBoundingClientRect();
+                const targetRect = targetEl.getBoundingClientRect();
+                if (targetRect.top < paneRect.top || targetRect.bottom > paneRect.bottom) {
+                    const targetTop = targetRect.top - paneRect.top + previewPane.scrollTop;
+                    previewPane.scrollTo({
+                        top: targetTop - (previewPane.clientHeight - targetRect.height) / 2,
+                        behavior: 'smooth'
+                    });
+                }
+            }
         }
 
         function undo() {
@@ -1028,6 +1058,8 @@
                     const grid = document.createElement('div');
                     grid.className = `grid bg-white border border-slate-200 rounded-sm overflow-hidden w-full mb-1 min-w-0`;
                     grid.dataset.swaraLine = index;
+                    grid.dataset.beatStart = r * beatsPerRow;
+                    grid.dataset.beatEnd = Math.min((r + 1) * beatsPerRow, blueprint.beats) - 1;
                     if (currentSahityaIdx !== -1) grid.dataset.sahityaLine = currentSahityaIdx;
                     grid.style.gridTemplateColumns = `repeat(${beatsPerRow}, minmax(0, 1fr))`;
 
