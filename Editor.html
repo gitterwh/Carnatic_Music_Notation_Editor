@@ -64,8 +64,7 @@
             background: white;
             z-index: 40;
             border-bottom: 2px solid #e2e8f0;
-            max-height: 200px;
-            overflow-y: hidden;
+            overflow: visible;
         }
         #previewPane.hidden-mobile { display: none; }
         #previewPane.show-mobile {
@@ -561,22 +560,37 @@
             
             parseAndRender(false);
 
-            // Show the surrounding lines in the editor's inline preview.
+            // Show the active tagged section, or nearby lines when no tag applies.
             const isSwara = active === swaraArea;
             const targetPreview = isSwara ? swaraPreview : sahityaPreview;
             const attr = isSwara ? 'data-swara-line' : 'data-sahitya-line';
 
             targetPreview.innerHTML = '';
-            for (let i = focusedLine - 1; i <= focusedLine + 1; i++) {
-                if (i < 0) continue;
-                const originalGrids = document.querySelectorAll(`[${attr}="${i}"]`);
-                originalGrids.forEach(og => {
-                    const clone = og.cloneNode(true);
-                    clone.style.width = '100%';
-                    clone.style.fontSize = '0.75rem';
-                    targetPreview.appendChild(clone);
-                });
+            const sourceLines = active.value.split('\n');
+            let sectionStart = -1;
+            for (let i = 0; i <= focusedLine; i++) {
+                if (sourceLines[i].trim().startsWith('<')) sectionStart = i;
             }
+            const sectionEnd = sectionStart === -1
+                ? -1
+                : sourceLines.findIndex((line, i) => i > sectionStart && line.trim().startsWith('<'));
+            const originalGrids = Array.from(document.querySelectorAll(`#outputSheet [${attr}]`));
+            const sectionGrids = sectionStart === -1 ? [] : originalGrids.filter(grid => {
+                const lineIndex = Number(grid.getAttribute(attr));
+                return lineIndex > sectionStart && (sectionEnd === -1 || lineIndex < sectionEnd);
+            });
+            const gridsToPreview = sectionGrids.length
+                ? sectionGrids
+                : originalGrids.filter(grid => {
+                    const lineIndex = Number(grid.getAttribute(attr));
+                    return lineIndex >= focusedLine - 1 && lineIndex <= focusedLine + 1;
+                });
+            gridsToPreview.forEach(grid => {
+                const clone = grid.cloneNode(true);
+                clone.style.width = '100%';
+                clone.style.fontSize = '0.75rem';
+                targetPreview.appendChild(clone);
+            });
         }
 
         function undo() {
@@ -1060,7 +1074,7 @@
                             } else beatSahitya.push('');
                         }
                         const lyricDiv = document.createElement('div');
-                        lyricDiv.className = "text-center text-[10px] md:text-[10px] text-green-700 w-full mt-1 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 min-h-[14px] md:min-h-[16px] flex justify-around gap-0.5 md:gap-1";
+                        lyricDiv.className = "text-center text-green-700 swara-text w-full mt-1 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 min-h-[14px] md:min-h-[16px] flex justify-around gap-0.5 md:gap-1";
                         lyricDiv.innerHTML = beatSahitya.join(' ');
                         tile.appendChild(lyricDiv);
                     }
