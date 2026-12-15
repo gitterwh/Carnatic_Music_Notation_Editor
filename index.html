@@ -178,6 +178,16 @@
             en: { p: "Pallavi", ap: "Anupallavi", ms: "Mukthayi Swaram", ch: "Charanam", chi: "Chittaswaram", janta: "Janta", daatu: "Daatu", hechchu: "Hechchu", hechcchu: "Hechchu", swara: "Swara", swaram: "Swaram", swaras: "Swaras", swaralu: "Swaralu", tala: "Tala", talam: "Talam", sarali: "Sarali" }, 
             te: { p: "పల్లవి", ap: "అనుపల్లవి", ms: "ముక్తాయి స్వరం", ch: "చరణం", chi: "చిట్టస్వరం", janta: "జంట", daatu: "దాటు", hechchu: "హెచ్చు", hechcchu: "హెచ్చు", swara: "స్వరం", swaram: "స్వరం", swaras: "స్వరాలు", swaralu: "స్వరాలు", tala: "తాళం", talam: "తాళం", sarali: "సరళి" } 
         };
+        function translateSectionLabel(rawText, lang) {
+            const annotation = rawText.match(/^(.*?)#(.+)#$/);
+            const labelText = annotation ? annotation[1] : rawText;
+            const translatedLabel = labelText.split(/\s+/).map(word => {
+                let key = word.toLowerCase();
+                return sectionMap[lang][key] || word;
+            }).join(' ');
+            const description = annotation && annotation[2].trim();
+            return description ? `${translatedLabel} ${description}` : translatedLabel;
+        }
         const teluguToEnglishMap = {
             '\u0C05': 'a', '\u0C06': 'aa', '\u0C07': 'i', '\u0C08': 'ii', '\u0C09': 'u', '\u0C0A': 'uu', '\u0C0B': 'ru', '\u0C0E': 'e', '\u0C0F': 'ee', '\u0C10': 'ai', '\u0C12': 'o', '\u0C13': 'oo', '\u0C14': 'au',
             '\u0C15': 'ka', '\u0C16': 'kha', '\u0C17': 'ga', '\u0C18': 'gha', '\u0C19': 'gna', '\u0C1A': 'ca', '\u0C1B': 'cha', '\u0C1C': 'ja', '\u0C1D': 'jha', '\u0C1E': 'nya',
@@ -497,10 +507,7 @@
                     currentSection.className = "mb-8 break-inside-avoid";
                     output.appendChild(currentSection);
                     let rawText = trimmed.replace(/[<>]/g, '');
-                    let translatedText = rawText.split(/\s+/).map(word => {
-                        let key = word.toLowerCase();
-                        return sectionMap[lang][key] || word;
-                    }).join(' ');
+                    let translatedText = translateSectionLabel(rawText, lang);
                     let div = document.createElement('div');
                     div.className = "text-center py-2 border-y border-dashed border-slate-300 my-4 font-serif font-bold text-indigo-900 text-sm bg-slate-50";
                     div.innerText = translatedText;
