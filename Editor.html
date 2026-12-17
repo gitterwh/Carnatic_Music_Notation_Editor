@@ -30,7 +30,7 @@
         .speed-line-1 { border-bottom: 1.5px solid #000; padding-bottom: 1px; }
         .speed-line-2 { border-bottom: 3.5px double #000; padding-bottom: 1px; }
         .speed-line-3 { border-bottom: 4.5px double #000; border-top: 1px solid #000; padding-bottom: 2px; }
-        .lyric-token { overflow-wrap: anywhere; }
+        .lyric-token { white-space: nowrap; }
         
         /* Standard Tala Anga border separations */
         .mode-content { display: none; }
@@ -1067,7 +1067,7 @@
 
                     for (let i = r * beatsPerRow; i < Math.min((r + 1) * beatsPerRow, blueprint.beats); i++) {
                         const tile = document.createElement('div');
-                        tile.className = "px-1 py-1.5 md:p-1.5 flex flex-col justify-between items-center min-h-[48px] md:min-h-[56px] border-r border-slate-100 tile-cell relative min-w-0";
+                        tile.className = "px-0 py-1.5 md:py-1.5 flex flex-col justify-between items-center min-h-[48px] md:min-h-[56px] border-r border-slate-100 tile-cell relative min-w-0";
                         const swaraBlock = swaraBeats[i] || ',';
                         if (showPhraseBreaks && /b$/i.test(swaraBlock.trim())) tile.classList.add('phrase-break');
                         
@@ -1102,7 +1102,7 @@
                             } else beatSahitya.push('<span class="lyric-token flex-1 min-w-0 text-center"></span>');
                         }
                         const lyricDiv = document.createElement('div');
-                        lyricDiv.className = "text-center text-green-700 swara-text w-full min-w-0 mt-1 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 min-h-[14px] md:min-h-[16px] flex justify-center gap-0.5 md:gap-1";
+                        lyricDiv.className = "text-center text-green-700 swara-text w-full min-w-0 mt-1 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 min-h-[14px] md:min-h-[16px] flex justify-center";
                         lyricDiv.innerHTML = beatSahitya.join('');
                         tile.appendChild(lyricDiv);
                     }

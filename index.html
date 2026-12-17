@@ -27,7 +27,7 @@
         .speed-line-1 { border-bottom: 1.5px solid #000; padding-bottom: 1px; }
         .speed-line-2 { border-bottom: 3.5px double #000; padding-bottom: 1px; }
         .speed-line-3 { border-bottom: 4.5px double #000; border-top: 1px solid #000; padding-bottom: 2px; }
-        .lyric-token { overflow-wrap: anywhere; }
+        .lyric-token { white-space: nowrap; }
         .anga-break { border-right: 2px solid #64748b !important; }
         .avartham-end { border-right: 5px double #0f172a !important; }
         .phrase-break { border-right: 3px solid #f87171 !important; }
@@ -581,7 +581,7 @@
                         const atomsInBeat = getAtomicCount(currentBeatSwara);
 
                     const tile = document.createElement('div');
-                    tile.className = "px-1 py-1.5 md:p-2 flex flex-col justify-between items-center min-h-[52px] md:min-h-[64px] border-r border-slate-100 tile-cell";
+                    tile.className = "px-0 py-1.5 md:py-2 flex flex-col justify-between items-center min-h-[52px] md:min-h-[64px] border-r border-slate-100 tile-cell";
                     if (showPhraseBreaks && /b$/i.test(currentBeatSwara.trim())) tile.classList.add('phrase-break');
                     
                     const isDoubleBar = (i === blueprint.beats - 1) || (talaKey === 'adi_double' && i === 7);
@@ -612,7 +612,7 @@
                             } else beatSahitya.push('<span class="lyric-token flex-1 min-w-0 text-center"></span>');
                         }
                         const lyDiv = document.createElement('div');
-                        lyDiv.className = "text-center text-[16px] sm:text-sm md:text-lg text-green-700 w-full min-w-0 mt-1 md:mt-2 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 md:pt-1 leading-tight flex justify-center gap-0.5 md:gap-1";
+                        lyDiv.className = "text-center text-[13px] sm:text-sm md:text-lg text-green-700 w-full min-w-0 mt-1 md:mt-2 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 md:pt-1 leading-tight flex justify-center";
                         lyDiv.innerHTML = beatSahitya.join('');
                         tile.appendChild(lyDiv);
                     }
