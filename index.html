@@ -600,19 +600,19 @@
                         for(let a=0; a < atomsInBeat; a++) {
                             let token = lyTokens[lyIndex++] || '';
                             if (token === 'c' || token === ',' || token === '.') {
-                                beatSahitya.push('<span class="opacity-40">.</span>');
+                                beatSahitya.push('<span class="flex-1 min-w-0 overflow-hidden text-center opacity-40">.</span>');
                             } else if (token) {
                                 let en = transliterateTeluguToEnglish(token);
                                 if (currentLanguage === 'en') {
-                                    beatSahitya.push(`<span class="flex-1 min-w-0 text-center font-medium">${en || token}</span>`);
+                                    beatSahitya.push(`<span class="flex-1 min-w-0 overflow-hidden text-center font-medium">${en || token}</span>`);
                                 } else {
-                                    beatSahitya.push(`<span class="flex-1 min-w-0 text-center">${token}</span>`);
+                                    beatSahitya.push(`<span class="flex-1 min-w-0 overflow-hidden text-center">${token}</span>`);
                                 }
-                            } else beatSahitya.push('<span class="flex-1 min-w-0 text-center"></span>');
+                            } else beatSahitya.push('<span class="flex-1 min-w-0 overflow-hidden text-center"></span>');
                         }
                         const lyDiv = document.createElement('div');
-                        lyDiv.className = "text-center text-[16px] sm:text-sm md:text-lg text-green-700 w-full mt-1 md:mt-2 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 md:pt-1 leading-tight flex justify-center gap-0.5 md:gap-1";
-                        lyDiv.innerHTML = beatSahitya.join(' ');
+                        lyDiv.className = "text-center text-[16px] sm:text-sm md:text-lg text-green-700 w-full min-w-0 overflow-hidden mt-1 md:mt-2 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 md:pt-1 leading-tight flex justify-center gap-0.5 md:gap-1";
+                        lyDiv.innerHTML = beatSahitya.join('');
                         tile.appendChild(lyDiv);
                     }
                     grid.appendChild(tile);
