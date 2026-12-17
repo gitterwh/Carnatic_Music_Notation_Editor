@@ -29,6 +29,11 @@
         .speed-line-3 { border-bottom: 4.5px double #000; border-top: 1px solid #000; padding-bottom: 2px; }
         .anga-break { border-right: 2px solid #64748b !important; }
         .avartham-end { border-right: 5px double #0f172a !important; }
+        .phrase-break { border-right: 3px solid #dc2626 !important; }
+        .phrase-break-switch { appearance: none; width: 2.25rem; height: 1.25rem; border-radius: 9999px; background: #cbd5e1; position: relative; cursor: pointer; transition: background-color 0.2s; }
+        .phrase-break-switch::after { content: ""; position: absolute; width: 1rem; height: 1rem; top: 0.125rem; left: 0.125rem; border-radius: 9999px; background: white; transition: transform 0.2s; }
+        .phrase-break-switch:checked { background: #4f46e5; }
+        .phrase-break-switch:checked::after { transform: translateX(1rem); }
 
         /* Zoom fix for mobile */
         html, body { overflow-x: hidden; width: 100%; }
@@ -99,6 +104,10 @@
                     <div class="text-right"><span id="lblTala"></span> <span id="metaTalaName" class="font-sans font-normal ml-1"></span></div>
                 </div>
                 <div id="metaScaleText" class="text-sm font-mono text-black font-bold pt-2"></div>
+            </div>
+            <div class="flex items-center justify-end gap-2 mb-2 text-xs text-slate-600">
+                <span>Phrase breaks</span>
+                <input id="phraseBreakToggle" type="checkbox" class="phrase-break-switch" aria-label="Show phrase breaks" onchange="render()">
             </div>
             <div id="outputSheet" class="space-y-6 overflow-x-auto"></div>
         </div>
@@ -329,7 +338,6 @@
             let variant = (baseChar.match(/\d+$/) || [''])[0];
             if (variant) baseChar = baseChar.slice(0, -variant.length);
             let mapped = scriptMap[currentLanguage][normalizationMap[baseChar.toLowerCase()] || baseChar.toLowerCase()] || baseChar;
-            if (currentLanguage === 'en' && hasLowerMarker) mapped = mapped.toLowerCase();
             mapped += variant;
             if (isLowerOctave) return `<span class="lower-octave">${mapped}</span>`;
             if (isUpperOctave) return `<span class="upper-octave">${mapped}</span>`;
@@ -337,11 +345,12 @@
         }
 
         function parseBeatBlockToHTML(block) {
+            block = block.replace(/\s*b$/i, '').trim();
             if (!block || [',','-','_','c'].includes(block.toLowerCase())) return `<div class="text-black font-bold">${scriptMap[currentLanguage].comma}</div>`;
-            if (['b',';'].includes(block.toLowerCase())) return `<div class="text-black font-bold">${scriptMap[currentLanguage].semicolon}</div>`;
+            if (block === ';') return `<div class="text-black font-bold">${scriptMap[currentLanguage].semicolon}</div>`;
             const atoms = block.match(/ql[l]*|e|[srgmpdnSRGMPDN](?:[lLuU]?\d+)?[\'\* \.bBuUlL]?|[\u0C15-\u0C4D][\'\* \.bBuUlL]?\d*|[\u0C00-\u0C7F]+|[,;cC]/g) || [block];
             let cols = atoms.length === 2 ? "grid-cols-2 text-sm" : (atoms.length > 2 ? "grid-cols-4 text-xs tracking-tighter" : "grid-cols-1");
-            let atomsHTML = atoms.filter(a => !['ql','qll','qlll','e'].includes(a)).map(a => `<div class="text-center font-bold relative">${transliterateSwara(a)}</div>`).join('');
+            let atomsHTML = atoms.filter(a => !['ql','qll','qlll','e'].includes(a)).map(a => `<div class="w-full text-center font-bold relative">${transliterateSwara(a)}</div>`).join('');
             let speed = atoms.includes('qlll') ? 3 : (atoms.includes('qll') ? 2 : (atoms.includes('ql') ? 1 : 0));
             let content = `<div class="grid ${cols} gap-0.5 items-center justify-center w-full">${atomsHTML}</div>`;
             return speed > 0 ? `<div class="speed-line-${speed} w-full">${content}</div>` : content;
@@ -367,7 +376,7 @@
                 if (['ql','qll','qlll'].includes(t)) { inSpeed = true; current.push(t); }
                 else if (t === 'e') { current.push(t); grouped.push(current.join(' ')); current = []; inSpeed = false; }
                 else if (inSpeed) current.push(t);
-                else if (t === 'b') { if (grouped.length > 0) grouped[grouped.length-1] += ' b'; else grouped.push('b'); }
+                else if (t.toLowerCase() === 'b') { if (grouped.length > 0) grouped[grouped.length-1] += ' b'; else grouped.push('b'); }
                 else grouped.push(t);
             });
             return grouped;
@@ -457,7 +466,6 @@
                 if (!letter) return cleaner;
                 let mapped = scriptMap[currentLanguage][normalizationMap[letter] || letter] || letter;
                 let res = cleaner.replace(/[srgmpdnSRGMPDN]/i, mapped).replace(/[\.\*\'uUlL]/g, '');
-                if (currentLanguage === 'en' && hasLowerMarker) res = res.replace(/^N/, 'n');
                 if (isLower) return `<span class="lower-octave">${res}</span>`;
                 if (isUpper) return `<span class="upper-octave">${res}</span>`;
                 return `<span>${res}</span>`;
@@ -493,6 +501,7 @@
             const swaraLines = (d.swaras || "").split('\n');
             const sahityaLines = (d.sahitya || "").split('\n');
             const output = document.getElementById('outputSheet');
+            const showPhraseBreaks = document.getElementById('phraseBreakToggle').checked;
             output.innerHTML = '';
             let currentSection = null;
             let sahityaLinePointer = 0;
@@ -572,6 +581,7 @@
 
                     const tile = document.createElement('div');
                     tile.className = "px-1 py-1.5 md:p-2 flex flex-col justify-between items-center min-h-[52px] md:min-h-[64px] border-r border-slate-100 tile-cell";
+                    if (showPhraseBreaks && /b$/i.test(currentBeatSwara.trim())) tile.classList.add('phrase-break');
                     
                     const isDoubleBar = (i === blueprint.beats - 1) || (talaKey === 'adi_double' && i === 7);
                     if (isDoubleBar) {
@@ -594,14 +604,14 @@
                             } else if (token) {
                                 let en = transliterateTeluguToEnglish(token);
                                 if (currentLanguage === 'en') {
-                                    beatSahitya.push(`<span class="text-slate-800 font-medium">${en || token}</span>`);
+                                    beatSahitya.push(`<span class="flex-1 min-w-0 text-center font-medium">${en || token}</span>`);
                                 } else {
-                                    beatSahitya.push(`<span>${token}</span>`);
+                                    beatSahitya.push(`<span class="flex-1 min-w-0 text-center">${token}</span>`);
                                 }
-                            } else beatSahitya.push('');
+                            } else beatSahitya.push('<span class="flex-1 min-w-0 text-center"></span>');
                         }
                         const lyDiv = document.createElement('div');
-                        lyDiv.className = "text-center text-[16px] sm:text-sm md:text-lg text-green-700 w-full mt-1 md:mt-2 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 md:pt-1 leading-tight flex justify-around gap-0.5 md:gap-1";
+                        lyDiv.className = "text-center text-[16px] sm:text-sm md:text-lg text-green-700 w-full mt-1 md:mt-2 font-sans font-bold tracking-tighter md:tracking-wide border-t border-slate-50 pt-0.5 md:pt-1 leading-tight flex justify-center gap-0.5 md:gap-1";
                         lyDiv.innerHTML = beatSahitya.join(' ');
                         tile.appendChild(lyDiv);
                     }
