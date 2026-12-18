@@ -18,7 +18,7 @@
   "tala": "varna_adi",
   "compType": "varnam",
   "lang": "te",
-  "swaras": "<p>\nsu,,,nsudnp,mpg,m,p,dnp,dnsurusundpdn\nsu,sudpmp,pmgrsrgsnlpldlnls,pmgrgmp,dn\n<ap>\ns,ddpmdp,mgpg,mrgmpddpmpdnsunsu,rugu\nmugurususurusundpdnsurusu,sudpp,mgrsmgmp,dn\n<ms>\nsurunsudnsupdnsudpmpdmpgmprgmsrgmpdnsu\nrugumugurugurusunpdnsu,p,sundp,mgrsr,gmpdn\n<ch>\np,dnsusundpmgrg,m,p,md,psundpmgmrgm\n<chi 1>\np,,m,,p,,g,m,r,gs,,r,,n,,s,r,g,m\n<chi 2>\npd,pmgmp,mgmrg,rslnldlnlpldl,nlsr,nlsrgm\n<chi 3>\nm,dp mgm, pgmr gs,n smgr snldlnl srgm p,gm\npdnp dnsuru suguru, sundn su,run dp,d mgrs,rgm\n<chi 4>\np,mp gmrg s,mgrslnlpl dl,nlsrsnl, srgmp,dp\nsu,nru ,sumugu rugusu, npdn s,s, ndp, mgrs ,rgm",
+  "swaras": "<p>\nsu,,,nsudnp,bmpg,m,p,bdnp,bdnsurusundpdnb\nsu,sudpmbp,pmgrbsrgsnlpldlnls,bpmgrgmp,dnb\n<ap>\ns,ddpmbdp,mgbpg,mrbgmpddpmpbdnsunsu,brugu\nmugurusubsurusundpbdnsurusu,bsudpp,mgrbsmgmp,dnb\n<ms>\nsurunsudnsubpdnsubdpmpdbmpgmpbrgmbsrgmpdnsub\nrugumugurugurusubnpdnsu,p,bsundp,mgrbsr,gmpdnb\n<ch>\np,dnsubsundpmgrg,m,p,bmd,pbsundpbmgmrgm\n<chi 1>\np,,m,,p,,bg,m,r,gbs,,r,,n,,bs,r,g,m\n<chi 2>\npd,pmgmp,bmgmrg,rbslnldlnlpldlnlsr,bnls,rgm\n<chi 3>\nm,dp mgm,b pgmr gs,n b smgr snldlnlb srgm p, b gm\npdn bpdnsuru b suguru, sundnb su,run dp,db mgrs,rgm\n<chi 4>\np,mp gmrg s, b mgrslnlpl b dl,nlsrsnl, bsrgmp,dpb\nsu,nru ,submugu rugusu,b npdnb s,s, ndp,b mgrs ,rgm",
   "sahitya": "<p>\nసా.......మి. ని.....న్నే..... కో.......రి... \nచా.లా...మా.రు...లు..కో......న్న...ది.రా...\n<ap>\nతా......మ...స....ము.. సే..య.....క.. \nద..య..జూ...డ...రా. ..జగో....పా...లా...\n<>\n<>\n<ch>\nనీ....ర..జా.......క్షీ. నీ...పై.........\n<chi 1>\n\n\n",
   "selectedSthanas": {
     "R": "R2",
