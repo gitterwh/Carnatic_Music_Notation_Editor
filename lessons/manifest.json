@@ -189,6 +189,15 @@
     "raga": "Nata (Janyam of 36th Melakarta Chalanata)"
   },
   {
+    "file": "V11_Chalamela_Natakurinji.json",
+    "title": {
+      "en": "Varnam 11 - Chalamela",
+      "te": "వర్ణం 11 - చలమేల"
+    },
+    "type": "varnam",
+    "raga": "Natakurinji"
+  },
+  {
     "file": "V1_Saami NInne_Shankarabharanam.json",
     "title": {
       "en": "Varnam 1 - Saami Ninne",
