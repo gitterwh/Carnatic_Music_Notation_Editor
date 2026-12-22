@@ -1,0 +1,33 @@
+{
+  "titles": {
+    "en": "Varnam 11 - Chalamela",
+    "te": "వర్ణం 11 - చలమేల"
+  },
+  "composers": {
+    "en": "",
+    "te": ""
+  },
+  "ragas": {
+    "en": "Natakurinji",
+    "te": "నాటకురింజి"
+  },
+  "talaNames": {
+    "en": "Aadi thalam",
+    "te": "ఆది తాళం (32 క్రియలు)"
+  },
+  "tala": "varna_adi",
+  "compType": "varnam",
+  "lang": "te",
+  "swaras": "<p>\nm,g,s,,b nldlnlnlplb dl,nl,s,,,,,b nldlnlsnldlb nlsrg\nmgsrgmb ndmgmndb pdnsundb pdndb mgsnldlb nlsrg\n<ap>\nsu,ndnb pdnsundb mpgrsb mgmpgmb ndnpdnsu,,,\nnsurugumugub surusunsundb pdnsu,b ndmm,b gsnl,dlb nlsrg\n<ms>\nmmgsnldlb nlsrrsb nldlpldlnlsb nldlmlnldlnlb pldlnlsrb nlsrg\nmmgsrgmb ndmgmndb nsurugumusu,,b sundm,b mgsrg\n<ch>\nn,d,n,,,b sundnpdn,su,,,,b nrusundsundm,\n<chi 1>\nd,,,,,n,,,d,,,m,g,,,,,b s,,,r,s,nl,\ndl,,,,,b ml,,,nl,dl,nl,s,,,,,b nl,s,r,g,m,\n<chi 2>\nn,dpdnd,mb g,mpgrsb nl,dlnlsrs,b rgmndmgm\n<chi 3>\nn,,s,,b nrusundnsudnpb d,,m,,b rgmgsnlrsnldl\nnl,,s,,b rgmgmndnpdb n,,su,,b rugumugusunrusund\n<chi 4>\nsu,,,,,rugumugusunrusundn,,,,,b pdnsundmpgr\ns,,,,,b nldlnlsnldlnlsrgm,,,,,b rgmpmgb mndnb\nsu,rusundn,b sudnpd,pmb g,mpgmb n,dmndnb pdn\nsub rugumugsunrusundb ndpdnsundb gmpgrsb nldlnlsrgm",
+  "sahitya": "<p>\nచ.ల.మే.......లా...జే.....సే.....వ..య్య  \nచ.....క్క...ని.. మా.. రం......గ....య్యా  \n<ap>\nక.ల..కా..ల..ము.... నీ... పా.ద..ము..లే... \nగ.....తి...య..ని..న....మ్మి.యుం....డ.గా. \n<>\n<ch>\nన.న్ను.బ్రో...వ...నీ...కు.... భా...ర...మా..\n\n \n ",
+  "selectedSthanas": {
+    "R": "",
+    "G": "",
+    "M": "",
+    "D": "",
+    "N": ""
+  },
+  "arohana": "S R2 G3 M1 N2 D2 N2 P D2 N2 S'",
+  "avarohana": "S' N2 D2 M1 G3 M1 P G3 R2 S",
+  "ragaPreset": "custom"
+}
