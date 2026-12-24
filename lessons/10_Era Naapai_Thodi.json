@@ -1,0 +1,33 @@
+{
+  "titles": {
+    "en": "10. Era Naapai",
+    "te": "10. ఏరా నాపై "
+  },
+  "composers": {
+    "en": "",
+    "te": ""
+  },
+  "ragas": {
+    "en": "Hanumathodi (8th Melakartha Raga)",
+    "te": "హనుమతోడి (8వ మేళకర్త రాగం)"
+  },
+  "talaNames": {
+    "en": "Adi",
+    "te": "ఆది తాళం (32 క్రియలు)"
+  },
+  "tala": "varna_adi",
+  "compType": "varnam",
+  "lang": "te",
+  "swaras": "<p>\nsu,,sundb pdnndpb mgmnndb pmgrb srgmpb gmpdn\nSurugunsurub dndb gurusundpmb d,,,,,b sundpmgmpdn\n<ap>\nNddnddnb gmndpmgrsb mgmpdnb sundpdnsu,b dp\nDnsurub gurugumugurub ngurusundb nsurudndb gurusundpmpdn\n<ms>\nSurusundnsu,b nrunddmgmb ddndnsundb nsunrusu,,,\nDndgururub mugurusub ngurusundb ngurunrundnb dgurundmdn\n<ch>\nD,,nisu,,b sundpmgrb srg,,m,,b pdnsu,b sundpm\n<chi 1>\nG,,m,,g,,,b r,n,r,b s,,d,,n,,b s,r,g,m\n<chi 2>\nD,nd,mgmb d,mg,rsnlb s,rg,mdnb su,nd,mgm\n<chi 3>\nMdnsu,ndnsun,db rusundd,mb g,mndb mdnsd,,b n\nDmgrsb dmgrsb rgmdnb suruguru,ndb ndmgrb nlsrgm\n<chi 4>\nDndmgmb ndmgrsb dmgrsb grnldlnlrnlb dlnlsrgmdm\nDnsurundnsub ngrndndmgrsb gurundmgrsb nsrgm\n<chi 5>\nSu,,ndnsu,,b ndnn,,db mdnd,b rusund,mb g,mdn\nRundmgrb ndmgrsb dmgrb nlsrgmdb srgmdmb dnsuru\nSuruguru,ndnb guru,ndnb run,dmdnb su,nd,mg,mdn\nSurugunsurub dnsumdnb gmdnb surugumugurundmgrb nlsrgm\n",
+  "sahitya": "<p>\nఏ..రా.. నా..పై..ఎం..త చౌ.. క..  సే. . . . య.. . .\nమే.. ర ..గా..దు.. .. ..రా. .. .. సా.. .. మి.. ..\n<ap>\nమ.. . రు..ని.గ.. .న్న.. శ్రీ.వెం. ..క. ..టే.శ.సుకు\nమా. ..ర.న. ..న్నే. ..లు.కో..ర..స.ర..సు.డా .\n<>\n<ch>\nదా..నిమా..ట . ..లు..వినిఇం..త.. సా.హస.మే.ల.రా",
+  "selectedSthanas": {
+    "R": "",
+    "G": "",
+    "M": "",
+    "D": "",
+    "N": ""
+  },
+  "arohana": "S R1 G2 M1 P D1 N2 S’",
+  "avarohana": "S’ N2 D1 P M1 G2 R1 S",
+  "ragaPreset": "custom"
+}
