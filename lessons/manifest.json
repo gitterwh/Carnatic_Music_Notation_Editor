@@ -1,5 +1,14 @@
 [
   {
+    "file": "10_Era Naapai_Thodi.json",
+    "title": {
+      "en": "10. Era Naapai",
+      "te": "10. ఏరా నాపై "
+    },
+    "type": "varnam",
+    "raga": "Hanumathodi (8th Melakartha Raga)"
+  },
+  {
     "file": "1_saraliswaras.json",
     "title": {
       "en": "Sarali Swaras",
